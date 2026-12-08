@@ -1,4 +1,4 @@
-# django_module/ldap/__init__.py
+﻿# ldap/__init__.py
 """Вход через LDAP-каталог.
 
 Публичный API разнесён по подмодулям, чтобы импорт пакета не тянул модели
@@ -12,7 +12,7 @@ Django на этапе загрузки приложений:
 
 Безопасные для импорта на старте имена доступны здесь, остальное — из подмодулей.
 """
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 
 from .client import LDAPClient, LDAPUser
@@ -31,3 +31,4 @@ __all__ = [
     "LDAPUnavailableError",
     "LDAPUser",
 ]
+

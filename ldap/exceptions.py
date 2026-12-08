@@ -1,4 +1,4 @@
-# django_module/ldap/exceptions.py
+﻿# ldap/exceptions.py
 """Исключения интеграции с LDAP-каталогом."""
 
 from __future__ import annotations
@@ -14,3 +14,4 @@ class LDAPConfigurationError(LDAPIntegrationError):
 
 class LDAPUnavailableError(LDAPIntegrationError):
     """Сервер каталога недоступен или ответил ошибкой."""
+

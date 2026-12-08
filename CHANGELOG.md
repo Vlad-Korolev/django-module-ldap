@@ -3,6 +3,14 @@
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версия — [SemVer](https://semver.org/lang/ru/).
 
+## [3.0.0] — 2026-12-08
+
+### Changed
+
+- **Breaking:** репозиторий переведён на copy-first: приложение лежит в папке `ldap/` и копируется в проект целиком.
+- `AppConfig.name` определяется через `__package__`, поэтому приложение работает и в репозитории, и в `apps/modules/`.
+- Убрана pip-упаковка; для тестов добавлен `requirements-dev.txt`.
+
 ## [2.0.0] — 2026-12-08
 
 ### Changed

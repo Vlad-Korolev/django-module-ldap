@@ -1,4 +1,4 @@
-# django_module/ldap/management/commands/ldap_check.py
+﻿# ldap/management/commands/ldap_check.py
 """Проверка подключения к LDAP и входа пользователя."""
 
 from __future__ import annotations
@@ -7,10 +7,10 @@ import getpass
 
 from django.core.management.base import BaseCommand, CommandError
 
-from django_module.ldap.backends import build_client
-from django_module.ldap.config import LDAPConfig
-from django_module.ldap.exceptions import LDAPIntegrationError
-from django_module.ldap.sync import group_names_for_sync, sync_ldap_user
+from ...backends import build_client
+from ...config import LDAPConfig
+from ...exceptions import LDAPIntegrationError
+from ...sync import group_names_for_sync, sync_ldap_user
 
 
 class Command(BaseCommand):
@@ -182,3 +182,4 @@ class Command(BaseCommand):
                 f"и LDAP_LOCAL_GROUP_PREFIX (сейчас: {config.local_group_prefix or '—'})"
             )
         )
+

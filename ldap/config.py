@@ -1,4 +1,4 @@
-# django_module/ldap/config.py
+﻿# ldap/config.py
 """Настройки подключения к LDAP-каталогу."""
 
 from __future__ import annotations
@@ -187,3 +187,5 @@ class LDAPConfig:
     def is_configured(self) -> bool:
         """Все обязательные параметры заданы."""
         return not self.problems()
+
+

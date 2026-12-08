@@ -1,4 +1,4 @@
-# django_module/ldap/backends.py
+﻿# ldap/backends.py
 """Аутентификация через LDAP-каталог."""
 
 from __future__ import annotations
@@ -76,3 +76,4 @@ class LDAPAuthBackend(BaseBackend):
             return model._default_manager.get(pk=user_id)
         except model.DoesNotExist:
             return None
+

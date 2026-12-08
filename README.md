@@ -1,7 +1,6 @@
-# ldap — вход через LDAP-каталог
+﻿# ldap — вход через LDAP-каталог
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Остальные модули не нужны.
+> Готовое к копированию Django-приложение: папка `ldap/` копируется в `apps/modules/ldap/`.
 
 Аутентификация через LDAP-каталог (FreeIPA, OpenLDAP и совместимые): поиск
 пользователя сервисной учётной записью, проверка пароля отдельным bind,
@@ -23,7 +22,7 @@
 ## Состав
 
 ```text
-django_module/ldap/
+ldap/
 ├── config.py             # LDAPConfig, LDAP_* настройки
 ├── client.py             # LDAPClient, LDAPConnector, LDAPUser
 ├── sync.py               # sync_ldap_user, resolve_user, apply_profile, sync_groups
@@ -33,31 +32,31 @@ django_module/ldap/
 └── management/commands/ldap_check.py
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Скопируйте папку `ldap/` из этого репозитория в `apps/modules/ldap/`
+проекта:
 
-```bash
-pip install "django-module-ldap @ git+https://github.com/Vlad-Korolev/django-module-ldap.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\ldap" "D:\path\to\project\apps\modules\ldap"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
-
-`ldap3` устанавливается как зависимость пакета.
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.ldap"]
-
-AUTHENTICATION_BACKENDS = [
-    "rules.permissions.ObjectPermissionBackend",          # если используется rules
-    "django_module.ldap.backends.LDAPAuthBackend",
-    "django.contrib.auth.backends.ModelBackend",          # локальный резерв
-]
+INSTALLED_APPS += ["apps.modules.ldap"]
 ```
 
-Backend должен идти до `ModelBackend`: сначала проверяется каталог, затем
-локальный пароль. Если каталог недоступен, вход по локальному паролю работает.
+Импорты в проекте:
 
+```python
+from apps.modules.ldap import ...
+```
+
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
+
+`ldap3` нужно установить в проект: `pip install ldap3`.
 ## Настройки
 
 | Настройка | По умолчанию | Назначение |
@@ -97,7 +96,7 @@ LDAP_ATTRIBUTE_MAP = {
 ## Проверка настроек
 
 ```python
-from django_module.ldap import LDAPConfig
+from apps.modules.ldap import LDAPConfig
 
 config = LDAPConfig.from_settings()
 config.enabled        # LDAP_ENABLED
@@ -161,15 +160,15 @@ python manage.py ldap_check --login user --apply
 ## API
 
 ```python
-from django_module.ldap import (
+from apps.modules.ldap import (
     LDAPConfig, LDAPClient, LDAPUser,
     LDAPIntegrationError, LDAPConfigurationError, LDAPUnavailableError,
 )
-from django_module.ldap.sync import (
+from apps.modules.ldap.sync import (
     sync_ldap_user, default_sync, resolve_user,
     apply_profile, sync_groups, group_names_for_sync,
 )
-from django_module.ldap.backends import LDAPAuthBackend, build_client
+from apps.modules.ldap.backends import LDAPAuthBackend, build_client
 ```
 
 `LDAPUser`: `dn`, `login`, `attributes`; методы `values(attr)`, `first(attr)`,
@@ -190,6 +189,7 @@ from django_module.ldap.backends import LDAPAuthBackend, build_client
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_ldap.py
 ```
 
@@ -198,18 +198,25 @@ pytest tests/test_ldap.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.ldap...` → `django_module.ldap...`.
+Импорты: `apps.extensions.ldap...` → `apps.modules.ldap...`.
 
 Backend:
 
 ```python
 AUTHENTICATION_BACKENDS = [
-    "django_module.ldap.backends.LDAPAuthBackend",
+    "apps.modules.ldap.backends.LDAPAuthBackend",
     "django.contrib.auth.backends.ModelBackend",
 ]
 ```
 
 Шаблонов у модуля нет.
+
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
 
 ## Ограничения
 
@@ -218,3 +225,4 @@ AUTHENTICATION_BACKENDS = [
 - Атрибут блокировки — `nsAccountLock` (FreeIPA/389). Для других каталогов
   переопределите `LDAPUser.is_locked` или не используйте его.
 - Пароль проверяется отдельным bind; пустой пароль запрещён (анонимный bind).
+

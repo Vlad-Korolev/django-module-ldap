@@ -1,4 +1,4 @@
-"""Тесты расширения ldap: настройки, клиент, синхронизация и backend."""
+﻿"""Тесты расширения ldap: настройки, клиент, синхронизация и backend."""
 
 from unittest.mock import patch
 
@@ -6,13 +6,13 @@ import pytest
 from django.contrib.auth.models import Group, User
 from django.test import RequestFactory, override_settings
 
-from django_module.ldap import LDAPConfig, LDAPUser
-from django_module.ldap.backends import LDAPAuthBackend
-from django_module.ldap.client import (
+from ldap import LDAPConfig, LDAPUser
+from ldap.backends import LDAPAuthBackend
+from ldap.client import (
     _user_from_entry,
     escape_filter_chars,
 )
-from django_module.ldap.sync import (
+from ldap.sync import (
     apply_profile,
     group_names_for_sync,
     resolve_user,
@@ -259,7 +259,7 @@ def test_backend_authenticates_and_creates_user():
             assert password == "secret"
             return make_ldap_user()
 
-    with patch("django_module.ldap.backends.build_client", return_value=FakeClient()):
+    with patch("ldap.backends.build_client", return_value=FakeClient()):
         user = LDAPAuthBackend().authenticate(
             RequestFactory().post("/login/"), username="alice", password="secret"
         )
@@ -272,3 +272,6 @@ def test_backend_authenticates_and_creates_user():
 def test_backend_rejects_empty_password():
     request = RequestFactory().post("/login/")
     assert LDAPAuthBackend().authenticate(request, username="alice", password="") is None
+
+
+

@@ -1,4 +1,4 @@
-# django_module/ldap/client.py
+﻿# ldap/client.py
 """Клиент LDAP-каталога на базе ldap3."""
 
 from __future__ import annotations
@@ -346,3 +346,4 @@ def _user_from_entry(entry: Any, fallback_login: str) -> LDAPUser:
     login = uid_values[0] or fallback_login
     dn = str(getattr(entry, "entry_dn", "") or "")
     return LDAPUser(dn=dn, login=login, attributes=attributes)
+

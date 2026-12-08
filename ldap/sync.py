@@ -1,4 +1,4 @@
-# django_module/ldap/sync.py
+﻿# ldap/sync.py
 """Создание пользователя и синхронизация групп по данным каталога."""
 
 from __future__ import annotations
@@ -214,3 +214,4 @@ def _first_rdn_value(dn: str) -> str:
     if "=" not in head:
         return ""
     return head.split("=", 1)[1].strip()
+
