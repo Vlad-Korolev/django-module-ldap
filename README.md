@@ -23,7 +23,7 @@
 ## Состав
 
 ```text
-django_modules/ldap/
+django_module/ldap/
 ├── config.py             # LDAPConfig, LDAP_* настройки
 ├── client.py             # LDAPClient, LDAPConnector, LDAPUser
 ├── sync.py               # sync_ldap_user, resolve_user, apply_profile, sync_groups
@@ -38,7 +38,7 @@ django_modules/ldap/
 Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-ldap @ git+https://github.com/Vlad-Korolev/django-module-ldap.git@v1.0.1"
+pip install "django-module-ldap @ git+https://github.com/Vlad-Korolev/django-module-ldap.git@v2.0.0"
 ```
 
 Пакет самодостаточен: локальная папка и остальные модули не нужны.
@@ -46,11 +46,11 @@ pip install "django-module-ldap @ git+https://github.com/Vlad-Korolev/django-mod
 `ldap3` устанавливается как зависимость пакета.
 
 ```python
-INSTALLED_APPS += ["django_modules.ldap"]
+INSTALLED_APPS += ["django_module.ldap"]
 
 AUTHENTICATION_BACKENDS = [
     "rules.permissions.ObjectPermissionBackend",          # если используется rules
-    "django_modules.ldap.backends.LDAPAuthBackend",
+    "django_module.ldap.backends.LDAPAuthBackend",
     "django.contrib.auth.backends.ModelBackend",          # локальный резерв
 ]
 ```
@@ -97,7 +97,7 @@ LDAP_ATTRIBUTE_MAP = {
 ## Проверка настроек
 
 ```python
-from django_modules.ldap import LDAPConfig
+from django_module.ldap import LDAPConfig
 
 config = LDAPConfig.from_settings()
 config.enabled        # LDAP_ENABLED
@@ -161,15 +161,15 @@ python manage.py ldap_check --login user --apply
 ## API
 
 ```python
-from django_modules.ldap import (
+from django_module.ldap import (
     LDAPConfig, LDAPClient, LDAPUser,
     LDAPIntegrationError, LDAPConfigurationError, LDAPUnavailableError,
 )
-from django_modules.ldap.sync import (
+from django_module.ldap.sync import (
     sync_ldap_user, default_sync, resolve_user,
     apply_profile, sync_groups, group_names_for_sync,
 )
-from django_modules.ldap.backends import LDAPAuthBackend, build_client
+from django_module.ldap.backends import LDAPAuthBackend, build_client
 ```
 
 `LDAPUser`: `dn`, `login`, `attributes`; методы `values(attr)`, `first(attr)`,
@@ -198,13 +198,13 @@ pytest tests/test_ldap.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.ldap...` → `django_modules.ldap...`.
+Импорты: `apps.extensions.ldap...` → `django_module.ldap...`.
 
 Backend:
 
 ```python
 AUTHENTICATION_BACKENDS = [
-    "django_modules.ldap.backends.LDAPAuthBackend",
+    "django_module.ldap.backends.LDAPAuthBackend",
     "django.contrib.auth.backends.ModelBackend",
 ]
 ```

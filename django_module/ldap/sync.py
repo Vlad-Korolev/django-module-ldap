@@ -1,4 +1,4 @@
-# django_modules/ldap/sync.py
+# django_module/ldap/sync.py
 """Создание пользователя и синхронизация групп по данным каталога."""
 
 from __future__ import annotations

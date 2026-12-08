@@ -1,4 +1,4 @@
-# django_modules/ldap/backends.py
+# django_module/ldap/backends.py
 """Аутентификация через LDAP-каталог."""
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# django_modules/ldap/exceptions.py
+# django_module/ldap/exceptions.py
 """Исключения интеграции с LDAP-каталогом."""
 
 from __future__ import annotations

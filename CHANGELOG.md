@@ -3,6 +3,13 @@
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версия — [SemVer](https://semver.org/lang/ru/).
 
+## [2.0.0] — 2026-12-08
+
+### Changed
+
+- **Breaking:** пространство имён `django_modules` переименовано в `django_module`.
+- Обновлены импорты, `INSTALLED_APPS` и документация.
+
 ## [1.0.1] — 2026-12-08
 
 ### Changed
@@ -14,5 +21,5 @@
 
 ### Added
 
-- Первая самостоятельная версия модуля `django_modules.ldap`.
+- Первая самостоятельная версия модуля `django_module.ldap`.
 - Документация, шаблоны/статика и тесты в составе пакета.

@@ -1,4 +1,4 @@
-# django_modules/ldap/client.py
+# django_module/ldap/client.py
 """Клиент LDAP-каталога на базе ldap3."""
 
 from __future__ import annotations

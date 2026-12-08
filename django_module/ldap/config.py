@@ -1,4 +1,4 @@
-# django_modules/ldap/config.py
+# django_module/ldap/config.py
 """Настройки подключения к LDAP-каталогу."""
 
 from __future__ import annotations
