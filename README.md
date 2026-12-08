@@ -35,20 +35,15 @@ django_modules/ldap/
 
 ## Установка
 
-```bash
-# только этот модуль, без остальных
-pip install -e "D:\Vlad\Projects\Python\django-modules\ldap"
-```
-
-Или из git:
+Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-ldap @ git+https://github.com/Vlad-Korolev/django-module-ldap.git@v1.0.0"
+pip install "django-module-ldap @ git+https://github.com/Vlad-Korolev/django-module-ldap.git@v1.0.1"
 ```
 
-```bash
-pip install "django-modules[ldap]"
-```
+Пакет самодостаточен: локальная папка и остальные модули не нужны.
+
+`ldap3` устанавливается как зависимость пакета.
 
 ```python
 INSTALLED_APPS += ["django_modules.ldap"]

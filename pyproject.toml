@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-module-ldap"
-version = "1.0.0"
+version = "1.0.1"
 description = "Вход через LDAP-каталог для Django"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -36,6 +36,10 @@ dev = [
   "pytest>=8.0",
   "pytest-django>=4.8",
 ]
+
+[project.urls]
+Repository = "https://github.com/Vlad-Korolev/django-module-ldap"
+Issues = "https://github.com/Vlad-Korolev/django-module-ldap/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
